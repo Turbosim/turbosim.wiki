@@ -18,10 +18,12 @@ Black boxes, Ports and Connectors all are simulatable objects. They have an even
 Let’s take an example of CAM (content addressable memory) one may think of it as some sort of hash table. CAM with N elements of type T will usually have the following interface:
 
 
-1. `hit_index_vector[N] lookup(T data);`
-`hit_index_vector[i] == True only if data equals CAM_DATA_ARRAY[i], for i from 0 to N-1. i.e. hit_index_vector tells us which entries in CAM_DATA_ARRAY are holding the given data.`
-2. `void update(int index, T data);`
-`Write the data into CAM_DATA_ARRAY[index]`
+1. 
+`hit_index_vector[N] lookup(T data);`
+`   hit_index_vector[i] == True` only if data equals `CAM_DATA_ARRAY[i]`, for `i from 0 to N-1`. i.e. `hit_index_vector` tells us which entries in `CAM_DATA_ARRAY` are holding the given data.
+2. 
+`void update(int index, T data);`
+   Write the data into `CAM_DATA_ARRAY[index]`
 
 When there is an incoming event time=t0 on lookup port handle_lookup function will be called. It will search the CAM_DATA_ARRAY for a given data and construct the hit vector signal. Then it will schedule an event on hit_index_vector port (with the constructed hit vector as a state) for time t0 + tlookup. When tlookup is the time takes to CAM to perform a lookup that affects system’s performance.
 
